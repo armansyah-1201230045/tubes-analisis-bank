@@ -6,7 +6,6 @@
 |---|---|
 | Nama | Armansyah Setiawan |
 | NIM | 1201230045 |
-| Kelas | (isi kelas) |
 | Kelompok | Individu |
 
 ## 1. Deskripsi masalah
