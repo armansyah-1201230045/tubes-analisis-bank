@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookFinder | Analisis Algoritma Pencarian</title>
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">B</span><div><strong>BookFinder</strong><small>Algorithm Lab</small></div></div><span class="course">Analisis Kompleksitas Algoritma</span></header>
+  <main class="container">
+    <section class="hero"><div><p class="eyebrow">TUGAS BESAR · NOMOR SOAL 1</p><h1>Temukan buku,<br><em>pahami algoritmanya.</em></h1><p class="intro">Bandingkan Linear Search iteratif dan Binary Search rekursif untuk pencarian judul buku.</p></div><div class="hero-stat"><span class="stat-label">DATA AKTIF</span><strong id="recordCount">20</strong><span>judul buku</span></div></section>
+    <section class="panel search-panel"><div class="section-head"><div><p class="eyebrow">01 / PENCARIAN</p><h2>Cari judul buku</h2></div><span class="status-dot">Siap digunakan</span></div>
+      <div class="controls"><label class="field grow">Judul buku<input id="searchInput" type="text" placeholder="Contoh: The Great Gatsby" /></label><label class="field">Pilih algoritma<select id="algorithm"><option value="linear">Linear Search · Iteratif</option><option value="binary">Binary Search · Rekursif</option></select></label><button id="searchBtn" class="primary">Cari buku <span>↗</span></button></div>
+      <div id="result" class="result empty">Masukkan judul buku untuk memulai pencarian.</div>
+      <div class="note">Binary Search menggunakan salinan data yang diurutkan berdasarkan Title. Algoritma pencarian ditulis manual tanpa fungsi pencarian bawaan.</div>
+    </section>
+    <section class="grid-two"><section class="panel"><div class="section-head"><div><p class="eyebrow">02 / DATASET</p><h2>Daftar buku</h2></div><label class="upload">Unggah CSV<input id="csvInput" type="file" accept=".csv,text/csv" /></label></div><p class="muted">Kolom wajib: <code>Title</code>. Kolom pendukung opsional: Authors, Category, Publisher.</p><div class="table-wrap"><table><thead><tr><th>Title</th><th>Authors</th><th>Category</th></tr></thead><tbody id="bookRows"></tbody></table></div><p id="datasetStatus" class="small muted">Data demo lokal · unggah dataset Books Dataset untuk memakai data asli.</p></section>
+    <section class="panel explain"><p class="eyebrow">03 / KOMPLEKSITAS</p><h2>Dua pendekatan</h2><div class="algorithm-card"><div class="algo-title"><strong>Linear Search</strong><span class="tag">Iteratif</span></div><p>Memeriksa judul satu per satu dari awal hingga target ditemukan atau data habis.</p><div class="complexity"><span>Best</span><b>O(1)</b><span>Average / Worst</span><b>O(n)</b></div></div><div class="algorithm-card"><div class="algo-title"><strong>Binary Search</strong><span class="tag purple">Rekursif</span></div><p>Membandingkan target dengan elemen tengah lalu melanjutkan ke setengah rentang yang relevan.</p><div class="complexity"><span>Best</span><b>O(1)</b><span>Average / Worst</span><b>O(log n)</b></div></div><p class="note">Binary Search mensyaratkan data terurut. Biaya pengurutan awal perlu diperhitungkan.</p></section></section>
+    <section class="panel"><div class="section-head"><div><p class="eyebrow">04 / BENCHMARK</p><h2>Uji waktu eksekusi</h2></div><button id="benchmarkBtn" class="secondary">Jalankan benchmark</button></div><p class="muted">Enam ukuran data: 100, 200, 400, 600, 800, dan 1.000. Waktu diukur dengan <code>performance.now()</code>; pemuatan data dan rendering tidak masuk pengukuran.</p><div class="chart-wrap"><canvas id="benchmarkChart" width="900" height="300" aria-label="Grafik benchmark"></canvas></div><div class="table-wrap"><table><thead><tr><th>Ukuran data (n)</th><th>Linear Search (ms)</th><th>Binary Search (ms)</th></tr></thead><tbody id="benchmarkRows"><tr><td colspan="3">Klik “Jalankan benchmark” untuk mengukur di perangkat ini.</td></tr></tbody></table></div><p class="small muted" id="benchmarkStatus">Benchmark awal menggunakan data sintetis untuk demonstrasi. Jalankan kembali setelah mengunggah CSV dataset asli.</p></section>
+    <footer><span>Armansyah Setiawan · 1201230045</span><span>Kelas: __________________ · Individu</span></footer>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body></html>
